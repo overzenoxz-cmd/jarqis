@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jarvis</string>
+    <string name="tagline">Asisten suara untuk HP-mu</string>
+
+    <!-- Status -->
+    <string name="status_on">Aktif</string>
+    <string name="status_off">Nonaktif</string>
+    <string name="status_on_hint">Ucapkan \"Jarvis\" lalu sebut perintahmu.</string>
+    <string name="status_off_hint">Ketuk Aktifkan agar Jarvis mulai menunggu kata kunci.</string>
+    <string name="start_jarvis">Aktifkan Jarvis</string>
+    <string name="stop_jarvis">Matikan Jarvis</string>
+
+    <!-- Daftar aplikasi -->
+    <string name="apps_header">Aplikasi</string>
+    <string name="apps_hint">Ketuk aplikasi untuk ganti nama, kunci, atau hapus.</string>
+    <string name="apps_empty">Belum ada aplikasi.\nKetuk \"Tambah aplikasi\", beri nama yang mudah diucapkan, lalu katakan \"Jarvis, buka …\".</string>
+    <string name="add_app">Tambah aplikasi</string>
+    <string name="settings">Pengaturan</string>
+    <string name="pick_app">Pilih aplikasi</string>
+    <string name="protect">Kunci (butuh verifikasi)</string>
+    <string name="unprotect">Buka kunci</string>
+    <string name="delete">Hapus</string>
+    <string name="locked_label">Dikunci</string>
+
+    <!-- Pesan -->
+    <string name="set_password_first">Atur password dulu di Pengaturan.</string>
+    <string name="overlay_needed">Izinkan \"tampil di atas aplikasi lain\", lalu aktifkan lagi.</string>
+    <string name="perm_needed">Izin mikrofon diperlukan.</string>
+
+    <!-- Verifikasi -->
+    <string name="verify_title">Verifikasi identitas</string>
+    <string name="verify_subtitle">Masukkan password atau gunakan sidik jari / wajah.</string>
+    <string name="password_hint">Password</string>
+    <string name="unlock">Buka</string>
+    <string name="use_biometric">Gunakan sidik jari / wajah</string>
+    <string name="use_password">Pakai password</string>
+    <string name="wrong_password">Password salah. Coba lagi.</string>
+
+    <!-- Pengaturan -->
+    <string name="settings_subtitle">Atur keamanan dan izin untuk perintah suara.</string>
+    <string name="section_wake">Kata kunci suara</string>
+    <string name="wake_title">Pengenal kata \"Jarvis\" (offline)</string>
+    <string name="help_access_key">Kata kunci dan semua perintah diproses di HP, tanpa akun dan tanpa API key. Catatan: pengenal ucapan bawaan Android (Google) yang menangkap perintahmu setelah \"Jarvis\" bisa memakai internet. Ucapkan \"Jarvis\" dengan jelas dan tidak terlalu jauh dari HP. Pertama kali dinyalakan, model suara disiapkan dulu beberapa detik.</string>
+    <string name="wake_loading">Menyiapkan model suara… tunggu sebentar.</string>
+    <string name="wake_model_missing">Model suara tidak ditemukan di app. Build ulang lewat GitHub Actions.</string>
+
+    <string name="section_security">Keamanan</string>
+    <string name="label_old_password">Password lama</string>
+    <string name="hint_old_password">Kosongkan jika belum punya password</string>
+    <string name="label_new_password">Password baru</string>
+    <string name="hint_new_password">Minimal 6 karakter</string>
+    <string name="label_repeat_password">Ulangi password baru</string>
+    <string name="hint_repeat_password">Ketik ulang password baru</string>
+    <string name="sw_lock_ui">Kunci layar beranda Jarvis</string>
+    <string name="sw_lock_ui_desc">Minta verifikasi setiap kali Jarvis dibuka.</string>
+    <string name="sw_biometric">Pakai sidik jari / wajah</string>
+    <string name="sw_biometric_desc">Memakai biometrik yang sudah terdaftar di HP. Password tetap jadi cadangan.</string>
+
+    <string name="section_permissions">Izin khusus</string>
+    <string name="perm_overlay">Tampil di atas aplikasi lain</string>
+    <string name="perm_overlay_desc">Agar tampilan Jarvis muncul saat dipanggil.</string>
+    <string name="perm_access">Layanan aksesibilitas</string>
+    <string name="perm_access_desc">Dipakai hanya saat kamu memberi perintah suara: kembali ke beranda, mengetik ke kolom teks, dan menghapus atau memilih teks. Jarvis tidak menyimpan atau mengirim isi layar.</string>
+    <string name="perm_contacts">Kontak</string>
+    <string name="perm_contacts_desc">Untuk mencari nomor saat kamu berkata \"telepon Rani\". Nama dicari di HP ini saja.</string>
+    <string name="perm_write">Ubah pengaturan sistem</string>
+    <string name="perm_write_desc">Untuk mengatur kecerahan layar dan rotasi otomatis.</string>
+    <string name="perm_dnd">Akses Jangan Ganggu</string>
+    <string name="perm_dnd_desc">Untuk menyalakan atau mematikan mode Jangan Ganggu dan mode senyap.</string>
+    <string name="perm_open_settings">Buka pengaturan</string>
+    <string name="perm_on">✓ Aktif</string>
+    <string name="perm_off">Belum aktif</string>
+
+    <!-- Percakapan -->
+    <string name="overlay_listening">Ya, saya mendengarkan…</string>
+    <string name="overlay_listening_short">Mendengarkan…</string>
+    <string name="speech_unavailable">Pengenalan suara tidak tersedia di perangkat ini.</string>
+    <string name="reply_welcome">Sama-sama.</string>
+    <string name="cmd_unknown">Maaf, saya belum mengerti.</string>
+
+    <string name="save">Simpan</string>
+    <string name="cancel">Batal</string>
+    <string name="rename">Ganti nama panggilan</string>
+    <string name="name_dialog_title">Nama panggilan aplikasi</string>
+    <string name="name_dialog_hint">Nama yang kamu ucapkan untuk membuka aplikasi ini. Contoh: wa, whatsapp. Boleh lebih dari satu, pisahkan dengan koma.</string>
+    <string name="name_empty">Nama tidak boleh kosong.</string>
+    <string name="name_exists">%1$s sudah ada di daftar. Ketuk di daftar untuk mengganti namanya.</string>
+    <string name="settings_saved">Pengaturan disimpan.</string>
+    <string name="password_short">Password minimal 6 karakter.</string>
+    <string name="password_mismatch">Konfirmasi password tidak sama.</string>
+    <string name="old_password_wrong">Password lama salah.</string>
+    <string name="accessibility_desc">Dipakai Jarvis hanya saat kamu memberi perintah suara: kembali ke beranda, mengetik ke kolom teks, dan mengedit teks. Isi layar tidak disimpan atau dikirim ke mana pun.</string>
+</resources>

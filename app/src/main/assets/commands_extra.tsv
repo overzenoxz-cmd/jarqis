@@ -1,0 +1,35 @@
+# Contoh kalimat tambahan (aksi<TAB>ucapan). Tambahkan sendiri jika ada ucapan yang belum dikenali.
+open_settings	Buka setelan
+open_settings	Buka setting
+set_volume_max	Volume maksimal
+set_volume_max	Volume penuh
+get_battery_status	Status baterai
+get_battery_status	Sisa baterai berapa persen
+get_battery_status	Cek baterai
+set_alarm	Pasang alarm jam 6
+set_alarm	Bangunkan saya jam 5
+go_home	Ke beranda
+go_home	Layar utama
+go_home	Home
+take_screenshot	Screenshot
+take_screenshot	Tangkap layar
+get_storage_status	Berapa sisa penyimpanan
+get_storage_status	Cek penyimpanan
+play_audio	Putar musik
+pause_audio	Jeda musik
+resume_audio	Lanjutkan musik
+stop_audio	Hentikan musik
+next_track	Lagu berikutnya
+next_track	Putar lagu berikutnya
+next_track	Ganti lagu
+previous_track	Lagu sebelumnya
+previous_track	Putar lagu sebelumnya
+lock_screen	Matikan layar
+flashlight_on	Hidupkan lampu senter
+flashlight_off	Matikan lampu senter
+open_clock	Buka alarm
+dark_mode_on	Mode gelap
+dark_mode_off	Mode terang
+mute	Suara dimatikan
+volume_up	Volume lebih keras
+volume_down	Volume lebih pelan

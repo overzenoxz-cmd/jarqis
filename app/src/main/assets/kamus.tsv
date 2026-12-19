@@ -1,0 +1,239 @@
+# Sumber: Kamus_Jarvis_AI_10000plus (kosakata inti). Format: indonesia<TAB>english<TAB>kategori
+halo	hello	Percakapan umum
+hai	hi	Percakapan umum
+selamat pagi	good morning	Percakapan umum
+selamat siang	good afternoon	Percakapan umum
+selamat malam	good evening	Percakapan umum
+sampai jumpa	see you	Percakapan umum
+terima kasih	thank you	Percakapan umum
+sama-sama	you're welcome	Percakapan umum
+tolong	please	Percakapan umum
+maaf	sorry	Percakapan umum
+permisi	excuse me	Percakapan umum
+silakan	go ahead	Percakapan umum
+baik	okay	Percakapan umum
+tentu	certainly	Percakapan umum
+mungkin	maybe	Percakapan umum
+benar	correct	Percakapan umum
+salah	wrong	Percakapan umum
+setuju	agree	Percakapan umum
+tidak setuju	disagree	Percakapan umum
+mengerti	understand	Percakapan umum
+paham	get it	Percakapan umum
+ulangi	repeat	Percakapan umum
+jelaskan	explain	Percakapan umum
+ringkas	summarize	Percakapan umum
+lanjutkan	continue	Percakapan umum
+berhenti	stop	Percakapan umum
+tunggu	wait	Percakapan umum
+segera	immediately	Percakapan umum
+nanti	later	Percakapan umum
+sekarang	now	Percakapan umum
+kemarin	yesterday	Percakapan umum
+besok	tomorrow	Percakapan umum
+hari ini	today	Percakapan umum
+sering	often	Percakapan umum
+jarang	rarely	Percakapan umum
+selalu	always	Percakapan umum
+kadang-kadang	sometimes	Percakapan umum
+biasanya	usually	Percakapan umum
+siapa	who	Percakapan umum
+apa	what	Percakapan umum
+kapan	when	Percakapan umum
+di mana	where	Percakapan umum
+mengapa	why	Percakapan umum
+bagaimana	how	Percakapan umum
+berapa	how much / how many	Percakapan umum
+buka	open	Perintah asisten
+tutup	close	Perintah asisten
+mulai	start	Perintah asisten
+jalankan	run	Perintah asisten
+hentikan	halt	Perintah asisten
+cari	search	Perintah asisten
+temukan	find	Perintah asisten
+tampilkan	display	Perintah asisten
+sembunyikan	hide	Perintah asisten
+putar	play	Perintah asisten
+jeda	pause	Perintah asisten
+lewati	skip	Perintah asisten
+kembali	go back	Perintah asisten
+maju	go forward	Perintah asisten
+simpan	save	Perintah asisten
+hapus	delete	Perintah asisten
+ubah	change	Perintah asisten
+perbarui	update	Perintah asisten
+buat	create	Perintah asisten
+susun	organize	Perintah asisten
+kirim	send	Perintah asisten
+terima	receive	Perintah asisten
+unduh	download	Perintah asisten
+unggah	upload	Perintah asisten
+salin	copy	Perintah asisten
+tempel	paste	Perintah asisten
+potong	cut	Perintah asisten
+pilih	select	Perintah asisten
+batalkan	cancel	Perintah asisten
+konfirmasi	confirm	Perintah asisten
+ingatkan	remind	Perintah asisten
+jadwalkan	schedule	Perintah asisten
+hitung	calculate	Perintah asisten
+bandingkan	compare	Perintah asisten
+terjemahkan	translate	Perintah asisten
+koreksi	correct	Perintah asisten
+bacakan	read aloud	Perintah asisten
+dengarkan	listen	Perintah asisten
+rekam	record	Perintah asisten
+senyapkan	mute	Perintah asisten
+aktifkan	enable	Perintah asisten
+nonaktifkan	disable	Perintah asisten
+kecerdasan buatan	artificial intelligence	Teknologi dan AI
+model bahasa	language model	Teknologi dan AI
+prompt	prompt	Teknologi dan AI
+perintah sistem	system instruction	Teknologi dan AI
+percakapan	conversation	Teknologi dan AI
+konteks	context	Teknologi dan AI
+token	token	Teknologi dan AI
+pelatihan	training	Teknologi dan AI
+penyetelan	fine-tuning	Teknologi dan AI
+inferensi	inference	Teknologi dan AI
+basis pengetahuan	knowledge base	Teknologi dan AI
+memori	memory	Teknologi dan AI
+vektor	vector	Teknologi dan AI
+embedding	embedding	Teknologi dan AI
+pencarian semantik	semantic search	Teknologi dan AI
+pemrosesan bahasa alami	natural language processing	Teknologi dan AI
+pengenalan suara	speech recognition	Teknologi dan AI
+sintesis suara	speech synthesis	Teknologi dan AI
+asisten virtual	virtual assistant	Teknologi dan AI
+otomatisasi	automation	Teknologi dan AI
+algoritma	algorithm	Teknologi dan AI
+parameter	parameter	Teknologi dan AI
+dataset	dataset	Teknologi dan AI
+korpus	corpus	Teknologi dan AI
+label	label	Teknologi dan AI
+klasifikasi	classification	Teknologi dan AI
+ekstraksi	extraction	Teknologi dan AI
+ringkasan	summary	Teknologi dan AI
+akurasi	accuracy	Teknologi dan AI
+bias	bias	Teknologi dan AI
+halusinasi model	model hallucination	Teknologi dan AI
+respons	response	Teknologi dan AI
+giliran percakapan	conversation turn	Teknologi dan AI
+niat pengguna	user intent	Teknologi dan AI
+entitas	entity	Teknologi dan AI
+alat	tool	Teknologi dan AI
+pemanggilan fungsi	function calling	Teknologi dan AI
+integrasi	integration	Teknologi dan AI
+antarmuka	interface	Teknologi dan AI
+server	server	Teknologi dan AI
+klien	client	Teknologi dan AI
+jaringan	network	Teknologi dan AI
+basis data	database	Teknologi dan AI
+enkripsi	encryption	Teknologi dan AI
+autentikasi	authentication	Teknologi dan AI
+izin akses	access permission	Teknologi dan AI
+senang	happy	Emosi dan sosial
+bahagia	joyful	Emosi dan sosial
+sedih	sad	Emosi dan sosial
+kecewa	disappointed	Emosi dan sosial
+marah	angry	Emosi dan sosial
+tenang	calm	Emosi dan sosial
+khawatir	worried	Emosi dan sosial
+takut	afraid	Emosi dan sosial
+bingung	confused	Emosi dan sosial
+penasaran	curious	Emosi dan sosial
+lelah	tired	Emosi dan sosial
+bersemangat	excited	Emosi dan sosial
+bangga	proud	Emosi dan sosial
+malu	embarrassed	Emosi dan sosial
+lega	relieved	Emosi dan sosial
+ramah	friendly	Emosi dan sosial
+sopan	polite	Emosi dan sosial
+jujur	honest	Emosi dan sosial
+sabar	patient	Emosi dan sosial
+adil	fair	Emosi dan sosial
+percaya	trust	Emosi dan sosial
+peduli	care	Emosi dan sosial
+mendukung	support	Emosi dan sosial
+menghargai	appreciate	Emosi dan sosial
+memahami	empathize	Emosi dan sosial
+pagi	morning	Waktu, tempat, dan aktivitas
+siang	afternoon	Waktu, tempat, dan aktivitas
+sore	late afternoon	Waktu, tempat, dan aktivitas
+malam	night	Waktu, tempat, dan aktivitas
+minggu	week	Waktu, tempat, dan aktivitas
+bulan	month	Waktu, tempat, dan aktivitas
+tahun	year	Waktu, tempat, dan aktivitas
+menit	minute	Waktu, tempat, dan aktivitas
+jam	hour	Waktu, tempat, dan aktivitas
+detik	second	Waktu, tempat, dan aktivitas
+rumah	home	Waktu, tempat, dan aktivitas
+kantor	office	Waktu, tempat, dan aktivitas
+sekolah	school	Waktu, tempat, dan aktivitas
+perpustakaan	library	Waktu, tempat, dan aktivitas
+toko	store	Waktu, tempat, dan aktivitas
+kota	city	Waktu, tempat, dan aktivitas
+desa	village	Waktu, tempat, dan aktivitas
+jalan	street	Waktu, tempat, dan aktivitas
+ruangan	room	Waktu, tempat, dan aktivitas
+lantai	floor	Waktu, tempat, dan aktivitas
+bekerja	work	Waktu, tempat, dan aktivitas
+belajar	study	Waktu, tempat, dan aktivitas
+membaca	read	Waktu, tempat, dan aktivitas
+menulis	write	Waktu, tempat, dan aktivitas
+berbicara	speak	Waktu, tempat, dan aktivitas
+berjalan	walk	Waktu, tempat, dan aktivitas
+berlari	run	Waktu, tempat, dan aktivitas
+memasak	cook	Waktu, tempat, dan aktivitas
+membersihkan	clean	Waktu, tempat, dan aktivitas
+beristirahat	rest	Waktu, tempat, dan aktivitas
+informasi	information	Data dan penalaran
+fakta	fact	Data dan penalaran
+bukti	evidence	Data dan penalaran
+sumber	source	Data dan penalaran
+referensi	reference	Data dan penalaran
+data	data	Data dan penalaran
+angka	number	Data dan penalaran
+jumlah	quantity	Data dan penalaran
+rata-rata	average	Data dan penalaran
+persentase	percentage	Data dan penalaran
+total	total	Data dan penalaran
+selisih	difference	Data dan penalaran
+pola	pattern	Data dan penalaran
+tren	trend	Data dan penalaran
+hasil	result	Data dan penalaran
+kesimpulan	conclusion	Data dan penalaran
+asumsi	assumption	Data dan penalaran
+hipotesis	hypothesis	Data dan penalaran
+alasan	reason	Data dan penalaran
+dampak	impact	Data dan penalaran
+risiko	risk	Data dan penalaran
+peluang	opportunity	Data dan penalaran
+prioritas	priority	Data dan penalaran
+tujuan	goal	Data dan penalaran
+langkah	step	Data dan penalaran
+layar	screen	Perangkat dan media
+papan ketik	keyboard	Perangkat dan media
+tetikus	mouse	Perangkat dan media
+kamera	camera	Perangkat dan media
+mikrofon	microphone	Perangkat dan media
+speaker	speaker	Perangkat dan media
+headphone	headphones	Perangkat dan media
+ponsel	mobile phone	Perangkat dan media
+komputer	computer	Perangkat dan media
+laptop	laptop	Perangkat dan media
+tablet	tablet	Perangkat dan media
+baterai	battery	Perangkat dan media
+pengisi daya	charger	Perangkat dan media
+koneksi	connection	Perangkat dan media
+wifi	wi-fi	Perangkat dan media
+berkas	file	Perangkat dan media
+folder	folder	Perangkat dan media
+dokumen	document	Perangkat dan media
+gambar	image	Perangkat dan media
+video	video	Perangkat dan media
+musik	music	Perangkat dan media
+suara	sound	Perangkat dan media
+volume	volume	Perangkat dan media
+kecerahan	brightness	Perangkat dan media
+pengaturan	settings	Perangkat dan media

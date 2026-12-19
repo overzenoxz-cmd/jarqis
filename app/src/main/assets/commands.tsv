@@ -1,0 +1,201 @@
+# Sumber: Jarvis_Kamus_Fitur_HP_200_Baris (jarvis_mobile_commands.csv). Format: aksi<TAB>contoh ucapan. Boleh diedit.
+open_settings	Buka Pengaturan
+open_settings	Tolong buka pengaturan.
+open_camera	Buka Kamera
+open_camera	Tolong buka kamera.
+open_messages	Buka Pesan
+open_messages	Tolong buka pesan.
+open_phone	Buka Telepon
+open_phone	Tolong buka telepon.
+open_contacts	Buka Kontak
+open_contacts	Tolong buka kontak.
+open_calendar	Buka Kalender
+open_calendar	Tolong buka kalender.
+open_calculator	Buka Kalkulator
+open_calculator	Tolong buka kalkulator.
+open_browser	Buka browser
+open_browser	Tolong buka browser.
+open_maps	Buka peta
+open_maps	Tolong buka peta.
+open_gallery	Buka galeri
+open_gallery	Tolong buka galeri.
+open_file_manager	Buka file manager
+open_file_manager	Tolong buka file manager.
+open_clock	Buka Jam
+open_clock	Tolong buka jam.
+open_notes	Buka Catatan
+open_notes	Tolong buka catatan.
+open_email	Buka email
+open_email	Tolong buka email.
+open_app	Buka aplikasi {nama_aplikasi}
+open_app	Jalankan aplikasi {nama_aplikasi}
+close_current_app	Tutup aplikasi yang sedang terbuka
+switch_previous_app	Beralih ke aplikasi sebelumnya
+show_recent_apps	Tampilkan aplikasi terbaru
+go_home	Kembali ke layar utama
+navigate_back	Kembali ke layar sebelumnya
+find_app	Cari aplikasi {nama_aplikasi}
+open_notifications	Buka panel notifikasi
+open_quick_settings	Buka setelan cepat
+lock_screen	Kunci layar
+take_screenshot	Ambil tangkapan layar
+wake_screen	Aktifkan layar
+open_split_screen	Buka tampilan layar terpisah
+open_app_info	Buka info aplikasi {nama_aplikasi}
+search_device	Cari {kata_kunci} di ponsel
+open_link	Buka tautan yang disebutkan
+start_dictation	Mulai mengetik dari suara saya
+type_text	Ketik: {teks}
+type_text	Tulis pesan: {teks}
+append_text	Tambahkan teks {teks}
+delete_character	Hapus karakter sebelumnya
+delete_word	Hapus kata sebelumnya
+delete_line	Hapus baris ini
+insert_newline	Buat baris baru
+insert_space	Masukkan spasi
+insert_comma	Masukkan koma
+insert_period	Masukkan titik
+insert_question_mark	Masukkan tanda tanya
+insert_exclamation	Masukkan tanda seru
+select_all	Pilih semua teks
+copy_text	Salin teks terpilih
+cut_text	Potong teks terpilih
+paste_text	Tempel teks
+undo	Urungkan perubahan terakhir
+redo	Ulangi perubahan terakhir
+send_message	Kirim pesan yang sudah ditulis
+save_draft	Simpan sebagai draf
+cursor_start	Pindahkan kursor ke awal
+cursor_end	Pindahkan kursor ke akhir
+uppercase_next	Ubah kata berikut menjadi huruf kapital
+lowercase_selection	Ubah pilihan menjadi huruf kecil
+spell_word	Eja kata {kata}
+replace_text	Ganti {lama} menjadi {baru}
+read_selected_text	Bacakan teks yang dipilih
+stop_dictation	Hentikan pengetikan suara
+clear_input	Kosongkan kolom teks ini
+volume_up	Naikkan volume
+volume_down	Turunkan volume
+set_volume	Atur volume ke {persen} persen
+set_volume_max	Atur volume ke tingkat maksimum
+set_volume_min	Atur volume ke tingkat minimum
+mute	Senyapkan suara perangkat
+unmute	Aktifkan suara perangkat
+set_media_volume	Atur volume media ke {persen} persen
+set_alarm_volume	Atur volume alarm ke {persen} persen
+set_call_volume	Atur volume panggilan ke {persen} persen
+set_notification_volume	Atur volume notifikasi ke {persen} persen
+vibrate_mode_on	Aktifkan mode getar
+silent_mode_on	Aktifkan mode senyap
+normal_sound_mode	Aktifkan mode suara normal
+play_test_sound	Putar suara uji
+stop_audio	Hentikan audio
+pause_audio	Jeda audio
+resume_audio	Lanjutkan audio
+play_audio	Putar audio
+set_audio_balance	Atur keseimbangan audio
+captions_on	Aktifkan subtitel
+captions_off	Matikan subtitel
+route_to_speaker	Gunakan speaker perangkat
+route_to_headset	Gunakan headset
+get_volume_status	Berapa volume saat ini?
+get_wifi_status	Apakah Wi-Fi aktif?
+open_wifi_settings	Buka pengaturan Wi-Fi
+get_bluetooth_status	Apakah Bluetooth aktif?
+open_bluetooth_settings	Buka pengaturan Bluetooth
+enable_airplane_mode	Aktifkan mode pesawat
+disable_airplane_mode	Matikan mode pesawat
+enable_wifi	Aktifkan Wi-Fi
+disable_wifi	Matikan Wi-Fi
+enable_bluetooth	Aktifkan Bluetooth
+disable_bluetooth	Matikan Bluetooth
+connect_wifi	Sambungkan ke jaringan Wi-Fi {nama_jaringan}
+disconnect_wifi	Putuskan koneksi Wi-Fi
+pair_bluetooth	Pasangkan perangkat Bluetooth {nama_perangkat}
+disconnect_bluetooth	Putuskan perangkat Bluetooth
+enable_location	Aktifkan layanan lokasi
+disable_location	Matikan layanan lokasi
+open_location_settings	Buka pengaturan lokasi
+enable_hotspot	Aktifkan hotspot
+disable_hotspot	Matikan hotspot
+enable_mobile_data	Aktifkan data seluler
+disable_mobile_data	Matikan data seluler
+enable_battery_saver	Aktifkan penghemat baterai
+get_battery_status	Berapa baterai tersisa?
+brightness_up	Naikkan kecerahan layar
+brightness_down	Turunkan kecerahan layar
+set_brightness	Atur kecerahan ke {persen} persen
+auto_rotate_on	Aktifkan rotasi otomatis
+auto_rotate_off	Kunci orientasi layar
+dark_mode_on	Aktifkan mode gelap
+dark_mode_off	Aktifkan mode terang
+call_contact	Telepon {nama_kontak}
+call_number	Telepon nomor {nomor}
+end_call	Akhiri panggilan
+answer_call	Jawab panggilan masuk
+decline_call	Tolak panggilan masuk
+open_chat	Buka percakapan dengan {nama_kontak}
+compose_message	Buat pesan untuk {nama_kontak}
+send_message	Kirim pesan ke {nama_kontak}: {isi_pesan}
+read_latest_message	Bacakan pesan terbaru
+read_notifications	Bacakan notifikasi terbaru
+dismiss_notification	Hapus notifikasi yang dipilih
+clear_notifications	Bersihkan notifikasi
+dnd_on	Aktifkan Jangan Ganggu
+dnd_off	Matikan Jangan Ganggu
+schedule_dnd	Jadwalkan Jangan Ganggu pukul {waktu}
+compose_email	Buat email untuk {alamat_email}
+send_email	Kirim email dengan subjek {subjek}
+search_contact	Cari kontak {nama_kontak}
+show_recent_calls	Tampilkan panggilan terakhir
+call_speaker_on	Aktifkan speaker saat panggilan
+call_speaker_off	Matikan speaker saat panggilan
+call_mute_on	Bisukan mikrofon panggilan
+call_mute_off	Aktifkan mikrofon panggilan
+share_contact	Bagikan kontak yang dipilih
+copy_phone_number	Salin nomor telepon yang dipilih
+screen_reader_on	Aktifkan pembaca layar
+screen_reader_off	Matikan pembaca layar
+increase_text_size	Perbesar ukuran teks
+decrease_text_size	Perkecil ukuran teks
+live_caption_on	Aktifkan keterangan langsung
+open_accessibility_settings	Buka pengaturan aksesibilitas
+set_timer	Atur timer selama {durasi}
+cancel_timer	Batalkan timer
+set_alarm	Atur alarm pukul {waktu}
+stop_alarm	Matikan alarm yang berbunyi
+snooze_alarm	Tunda alarm
+create_reminder	Buat pengingat {isi} pada {waktu}
+create_note	Buat catatan: {isi}
+search_notes	Cari catatan {kata_kunci}
+capture_photo	Ambil foto
+start_video	Mulai merekam video
+stop_video	Hentikan rekaman video
+open_qr_scanner	Buka pemindai kode QR
+flashlight_on	Nyalakan senter
+flashlight_off	Matikan senter
+get_storage_status	Periksa ruang penyimpanan
+open_storage_settings	Buka pengaturan penyimpanan
+open_cache_management	Buka opsi pengelolaan cache aplikasi
+check_system_updates	Periksa pembaruan sistem
+open_security_settings	Buka pengaturan keamanan
+open_privacy_settings	Buka pengaturan privasi
+request_confirmation	Minta konfirmasi sebelum menjalankan perintah
+cancel_last_command	Batalkan perintah terakhir
+repeat_last_command	Ulangi perintah terakhir
+read_device_status	Bacakan status perangkat
+open_app	Tolong jalankan {nama_aplikasi}.
+open_app	Saya mau membuka {nama_aplikasi}.
+type_text	Tolong ketik persis seperti yang saya ucapkan: {teks}.
+start_dictation	Masukkan dikte suara ini ke kolom aktif.
+stop_dictation	Selesai dikte, berhenti mengetik.
+volume_up	Besarkan suara sedikit.
+volume_down	Kecilkan suara sedikit.
+set_volume	Jadikan volume {persen}%.
+mute	Bisukan audio sekarang.
+unmute	Pulihkan suara perangkat.
+enable_wifi	Hidupkan Wi-Fi.
+disable_wifi	Nonaktifkan Wi-Fi.
+enable_bluetooth	Hidupkan Bluetooth.
+disable_bluetooth	Nonaktifkan Bluetooth.
+set_brightness	Setel layar menjadi {persen}% terang.
