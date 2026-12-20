@@ -32,6 +32,8 @@ object CommandProcessor {
         "selesai dikte", "berhenti dikte", "akhiri dikte", "stop dikte", "stop", "berhenti"
     )
 
+    private val scrollStop = setOf("berhenti", "cukup", "selesai", "stop", "sudah", "tutup mode gulir")
+
     @Volatile
     private var lastRaw: String? = null
 
@@ -54,7 +56,11 @@ object CommandProcessor {
 
         if (Dictation.active) return dictation(ctx, raw, text)
 
-        if (text in endPhrases) return Outcome("Sama-sama.", false)
+        if (text in endPhrases || (Scroll.mode && text in scrollStop)) {
+            Scroll.mode = false
+            return Outcome("Sama-sama.", false)
+        }
+        Scroll.parse(text)?.let { return Scroll.run(it) }
 
         // Aplikasi buatan pengguna (nama panggilan) didahulukan, agar "buka wa" bekerja walau ada kata mirip di kamus.
         userApp(ctx, text)?.let { return it }

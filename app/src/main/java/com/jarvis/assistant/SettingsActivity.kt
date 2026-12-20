@@ -11,10 +11,12 @@ import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.AppCompatRadioButton
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
 
@@ -51,6 +53,7 @@ class SettingsActivity : AppCompatActivity() {
         swBio.isChecked = Prefs.biometricEnabled(this)
 
         buildPermissionRows()
+        val msgGroup = buildMsgAppGroup()
 
         findViewById<Button>(R.id.btnSave).setOnClickListener {
             val newPw = password.text.toString()
@@ -81,6 +84,8 @@ class SettingsActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            (msgGroup.findViewById<View>(msgGroup.checkedRadioButtonId)?.tag as? String)
+                ?.let { Prefs.setMsgApp(this, it) }
             Prefs.setGreetName(this, greetName.text.toString())
             Prefs.setLockUiEnabled(this, swLock.isChecked)
             Prefs.setBiometricEnabled(this, swBio.isChecked)
@@ -92,6 +97,29 @@ class SettingsActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         refreshStatus()
+    }
+
+    /** Pilihan aplikasi kirim bawaan sebagai radio; nilai disimpan di tag tiap tombol. */
+    private fun buildMsgAppGroup(): RadioGroup {
+        val group = findViewById<RadioGroup>(R.id.msgAppGroup)
+        val options = listOf(
+            "wa" to R.string.app_wa, "wab" to R.string.app_wab, "messenger" to R.string.app_messenger,
+            "discord" to R.string.app_discord, "sms" to R.string.app_sms
+        )
+        val current = Prefs.msgApp(this)
+        val minH = (48 * resources.displayMetrics.density).toInt()
+        for ((key, label) in options) {
+            val rb = AppCompatRadioButton(this)
+            rb.id = View.generateViewId()
+            rb.tag = key
+            rb.setText(label)
+            rb.minHeight = minH
+            rb.setTextAppearance(R.style.TextAppearance_Jarvis_Body)
+            group.addView(rb)
+            if (key == current) group.check(rb.id)
+        }
+        if (group.checkedRadioButtonId == View.NO_ID) group.check(group.getChildAt(0).id)
+        return group
     }
 
     private fun buildPermissionRows() {

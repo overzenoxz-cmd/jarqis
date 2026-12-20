@@ -53,6 +53,36 @@
                 android:textAppearance="@style/TextAppearance.Jarvis.Caption" />
         </LinearLayout>
 
+        <!-- Aplikasi kirim bawaan (pilihan dibuat dari kode) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_6"
+            android:text="@string/section_msgapp"
+            android:textAppearance="@style/TextAppearance.Jarvis.Section" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_2"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="@dimen/space_4">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/msgapp_help"
+                android:textAppearance="@style/TextAppearance.Jarvis.Caption" />
+
+            <RadioGroup
+                android:id="@+id/msgAppGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:orientation="vertical" />
+        </LinearLayout>
+
         <!-- Sapaan intro -->
         <TextView
             android:layout_width="wrap_content"

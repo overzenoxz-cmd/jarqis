@@ -304,30 +304,7 @@ object DeviceActions {
                     page(ctx, Intent(Intent.ACTION_DIAL, Uri.parse("tel:$number")), "Membuka telepon untuk $name. Tekan panggil untuk memastikan.")
                 }
             }
-            "send_message", "compose_message", "open_chat" -> {
-                var name = p["nama"].orEmpty()
-                var body = p["isi"].orEmpty()
-                if (name.isBlank()) return ask("Pesan untuk siapa? Contohnya: kirim pesan ke Rani saya sudah sampai.")
-                if (ctx.checkSelfPermission(android.Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) {
-                    return say("Izinkan akses kontak di Pengaturan Jarvis dulu, lalu ulangi perintahnya.")
-                }
-                // Nama dua kata ("Pak Budi") dicoba dulu; jika tidak ada, pakai satu kata.
-                var number = p["nama2"]?.let { findNumber(ctx, it) }
-                if (number != null) {
-                    name = p["nama2"].orEmpty()
-                    body = p["isi2"].orEmpty()
-                } else {
-                    number = findNumber(ctx, name)
-                }
-                val target = if (number != null) "smsto:$number" else "smsto:"
-                val i = Intent(Intent.ACTION_SENDTO, Uri.parse(target)).putExtra("sms_body", body)
-                val msg = when {
-                    number == null -> "Kontak $name tidak ditemukan. Pilih penerimanya sendiri di layar pesan."
-                    body.isBlank() -> "Membuka pesan untuk $name."
-                    else -> "Pesan untuk $name sudah ditulis. Tekan kirim untuk mengirim."
-                }
-                page(ctx, i, msg)
-            }
+            "send_message", "compose_message", "open_chat" -> sendMessage(ctx, p)
             "dnd_on" -> dnd(ctx, true)
             "dnd_off" -> dnd(ctx, false)
 
@@ -489,6 +466,91 @@ object DeviceActions {
     }
 
     /** Mencari nomor kontak (butuh izin kontak), lalu menjalankan [then] dengan nomornya. */
+    private const val PKG_WA = "com.whatsapp"
+    private const val PKG_WAB = "com.whatsapp.w4b"
+    private const val PKG_MESSENGER = "com.facebook.orca"
+    private const val PKG_DISCORD = "com.discord"
+
+    private fun installed(ctx: Context, pkg: String) = ctx.packageManager.getLaunchIntentForPackage(pkg) != null
+
+    /** Nomor ke format internasional untuk tautan WhatsApp. */
+    private fun international(ctx: Context, number: String): String {
+        val tm = ctx.getSystemService(Context.TELEPHONY_SERVICE) as? android.telephony.TelephonyManager
+        val iso = (tm?.simCountryIso?.takeIf { it.isNotBlank() } ?: "id").uppercase(Locale.ROOT)
+        val e164 = try {
+            android.telephony.PhoneNumberUtils.formatNumberToE164(number, iso)
+        } catch (_: Exception) {
+            null
+        }
+        return (e164 ?: number).filter { it.isDigit() }
+    }
+
+    /**
+     * Menyiapkan pesan di WhatsApp, WhatsApp Business, Messenger, Discord, atau SMS. Aplikasi hanya membuka
+     * layar tulis dengan isi terisi; pengguna menekan tombol kirim sendiri.
+     */
+    private fun sendMessage(ctx: Context, p: Map<String, String>): Outcome {
+        var name = p["nama"].orEmpty()
+        var body = p["isi"].orEmpty()
+        if (name.isBlank()) return ask("Kirim ke siapa? Contohnya: kirim ke Rani saya sudah sampai.")
+
+        // Pilih aplikasi: yang disebut, lalu bawaan di Pengaturan, lalu yang terpasang.
+        var app = p["app"] ?: Prefs.msgApp(ctx)
+        if (app == "wa" && !installed(ctx, PKG_WA) && installed(ctx, PKG_WAB)) app = "wab"
+        val pkg = when (app) {
+            "wa" -> PKG_WA
+            "wab" -> PKG_WAB
+            "messenger" -> PKG_MESSENGER
+            "discord" -> PKG_DISCORD
+            else -> null
+        }
+        val label = when (app) {
+            "wa" -> "WhatsApp"
+            "wab" -> "WhatsApp Business"
+            "messenger" -> "Messenger"
+            "discord" -> "Discord"
+            else -> "SMS"
+        }
+        if (pkg != null && !installed(ctx, pkg)) return say("$label belum terpasang di HP ini.")
+
+        // Nomor hanya perlu untuk WhatsApp dan SMS; Messenger dan Discord memilih penerima di dalam aplikasinya.
+        var number: String? = null
+        if (app == "wa" || app == "wab" || app == "sms") {
+            if (ctx.checkSelfPermission(android.Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) {
+                return say("Izinkan akses kontak di Pengaturan Jarvis dulu, lalu ulangi perintahnya.")
+            }
+            // Nama dua kata ("Pak Budi") dicoba dulu; jika tidak ada, pakai satu kata.
+            number = p["nama2"]?.let { findNumber(ctx, it) }
+            if (number != null) {
+                name = p["nama2"].orEmpty()
+                body = p["isi2"].orEmpty()
+            } else {
+                number = findNumber(ctx, name)
+            }
+        }
+
+        val intent: Intent = when (app) {
+            "sms" -> Intent(Intent.ACTION_SENDTO, Uri.parse(if (number != null) "smsto:$number" else "smsto:"))
+                .putExtra("sms_body", body)
+            "wa", "wab" ->
+                if (number != null) {
+                    val url = "https://wa.me/" + international(ctx, number) + "?text=" + Uri.encode(body)
+                    Intent(Intent.ACTION_VIEW, Uri.parse(url)).setPackage(pkg)
+                } else {
+                    Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, body).setPackage(pkg)
+                }
+            else ->
+                Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, body).setPackage(pkg)
+        }
+        val msg = when {
+            body.isBlank() && number != null -> "Membuka $label untuk $name."
+            number != null -> "Sudah ditulis untuk $name di $label. Tekan kirim untuk mengirim."
+            app == "messenger" || app == "discord" -> "Pilih penerimanya di $label, lalu tekan kirim."
+            else -> "Kontak $name tidak ditemukan. Pilih penerimanya sendiri di $label."
+        }
+        return page(ctx, intent, msg)
+    }
+
     private fun findNumber(ctx: Context, name: String): String? {
         val uri = Uri.withAppendedPath(ContactsContract.CommonDataKinds.Phone.CONTENT_FILTER_URI, Uri.encode(name))
         var number: String? = null

@@ -50,6 +50,14 @@
     <string name="label_greet_name">Nama setelah \"Mr\" (opsional)</string>
     <string name="hint_greet_name">Contoh: Stark</string>
 
+    <string name="section_msgapp">Aplikasi kirim bawaan</string>
+    <string name="msgapp_help">Dipakai saat kamu berkata \"kirim ke Rani …\" tanpa menyebut aplikasi. Untuk memilih langsung: \"kirim ke Rani lewat wa …\", \"kirim discord ke Doni …\". Jarvis hanya menyiapkan tulisannya; kamu menekan tombol kirim sendiri.</string>
+    <string name="app_wa">WhatsApp</string>
+    <string name="app_wab">WhatsApp Business</string>
+    <string name="app_messenger">Messenger</string>
+    <string name="app_discord">Discord</string>
+    <string name="app_sms">SMS</string>
+
     <string name="section_security">Keamanan</string>
     <string name="label_old_password">Password lama</string>
     <string name="hint_old_password">Kosongkan jika belum punya password</string>
@@ -66,7 +74,7 @@
     <string name="perm_overlay">Tampil di atas aplikasi lain</string>
     <string name="perm_overlay_desc">Agar tampilan Jarvis muncul saat dipanggil.</string>
     <string name="perm_access">Layanan aksesibilitas</string>
-    <string name="perm_access_desc">Dipakai hanya saat kamu memberi perintah suara: kembali ke beranda, mengetik ke kolom teks, dan menghapus atau memilih teks. Jarvis tidak menyimpan atau mengirim isi layar.</string>
+    <string name="perm_access_desc">Dipakai hanya saat kamu memberi perintah suara: kembali ke beranda, menggulir layar, mengetik ke kolom teks, dan menghapus atau memilih teks. Jarvis tidak menyimpan atau mengirim isi layar.</string>
     <string name="perm_contacts">Kontak</string>
     <string name="perm_contacts_desc">Untuk mencari nomor saat kamu berkata \"telepon Rani\". Nama dicari di HP ini saja.</string>
     <string name="perm_write">Ubah pengaturan sistem</string>
@@ -98,5 +106,5 @@
     <string name="password_short">Password minimal 6 karakter.</string>
     <string name="password_mismatch">Konfirmasi password tidak sama.</string>
     <string name="old_password_wrong">Password lama salah.</string>
-    <string name="accessibility_desc">Dipakai Jarvis hanya saat kamu memberi perintah suara: kembali ke beranda, mengetik ke kolom teks, dan mengedit teks. Isi layar tidak disimpan atau dikirim ke mana pun.</string>
+    <string name="accessibility_desc">Dipakai Jarvis hanya saat kamu memberi perintah suara: kembali ke beranda, menggulir layar, mengetik ke kolom teks, dan mengedit teks. Isi layar tidak disimpan atau dikirim ke mana pun.</string>
 </resources>

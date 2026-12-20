@@ -1,6 +1,12 @@
 package com.jarvis.assistant
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.GestureDescription
+import android.graphics.Path
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.view.WindowManager
 import android.content.Intent
 import android.os.Bundle
 import android.view.accessibility.AccessibilityEvent
@@ -8,7 +14,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 
 /**
  * Dipakai hanya saat ada perintah suara: tombol navigasi (beranda, kembali, terbaru, notifikasi, kunci layar,
- * tangkapan layar) dan mengetik/mengedit di kolom teks yang sedang aktif.
+ * tangkapan layar), menggulir layar, dan mengetik/mengedit di kolom teks yang sedang aktif.
  * Layanan ini tidak menyimpan atau mengirim isi layar ke mana pun.
  */
 class JarvisAccessibilityService : AccessibilityService() {
@@ -29,12 +35,54 @@ class JarvisAccessibilityService : AccessibilityService() {
 
     override fun onDestroy() {
         instance = null
+        gestureHandler.removeCallbacksAndMessages(null)
         super.onDestroy()
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
 
     override fun onInterrupt() {}
+
+    private val gestureHandler = Handler(Looper.getMainLooper())
+
+    private fun screenSize(): Pair<Float, Float> {
+        val wm = getSystemService(WindowManager::class.java)
+        return if (Build.VERSION.SDK_INT >= 30) {
+            val b = wm.currentWindowMetrics.bounds
+            Pair(b.width().toFloat(), b.height().toFloat())
+        } else {
+            val m = resources.displayMetrics
+            Pair(m.widthPixels.toFloat(), m.heightPixels.toFloat())
+        }
+    }
+
+    /**
+     * Menggeser layar. [dir]: down = lihat isi lebih bawah (jari ke atas), up, left, right.
+     * Beberapa kali geser diberi jeda agar aplikasi (mis. TikTok) sempat berpindah.
+     */
+    fun swipe(dir: String, count: Int): Boolean {
+        if (!swipeOnce(dir)) return false
+        for (i in 1 until count.coerceIn(1, 10)) {
+            gestureHandler.postDelayed({ swipeOnce(dir) }, i * 900L)
+        }
+        return true
+    }
+
+    private fun swipeOnce(dir: String): Boolean {
+        val (w, h) = screenSize()
+        val path = Path()
+        when (dir) {
+            "down" -> { path.moveTo(w * 0.5f, h * 0.75f); path.lineTo(w * 0.5f, h * 0.25f) }
+            "up" -> { path.moveTo(w * 0.5f, h * 0.25f); path.lineTo(w * 0.5f, h * 0.75f) }
+            "right" -> { path.moveTo(w * 0.8f, h * 0.5f); path.lineTo(w * 0.2f, h * 0.5f) }
+            "left" -> { path.moveTo(w * 0.2f, h * 0.5f); path.lineTo(w * 0.8f, h * 0.5f) }
+            else -> return false
+        }
+        val gesture = GestureDescription.Builder()
+            .addStroke(GestureDescription.StrokeDescription(path, 0, 220))
+            .build()
+        return dispatchGesture(gesture, null, null)
+    }
 
     fun global(action: Int): Boolean = performGlobalAction(action)
 

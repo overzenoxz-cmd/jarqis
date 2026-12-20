@@ -12,8 +12,17 @@ object ParamCommands {
     private val opt = RegexOption.IGNORE_CASE
     private val lead = Regex("^\\s*(?:jarvis[ ,]+)?(?:(?:tolong|coba|mohon)\\s+)*", opt)
 
-    private val rxSend = Regex("^(?:kirim|kirimkan|buat|tulis|tuliskan)\\s+pesan\\s+(?:ke|untuk|kepada)\\s+(\\S+)\\s*(.*)$", opt)
-    private val rxSend2 = Regex("^(?:kirim|kirimkan|buat|tulis|tuliskan)\\s+pesan\\s+(?:ke|untuk|kepada)\\s+(\\S+\\s+\\S+)\\s*(.*)$", opt)
+    private const val APP =
+        "(whatsapp\\s+business|whatsapp\\s+bisnis|wa\\s+business|wa\\s+bisnis|whatsapp|wa|facebook\\s+messenger|fb\\s+messenger|messenger|discord|sms)"
+    private const val VIA = "(?:lewat|via|pakai|dengan|di)"
+
+    // "kirim [pesan] [lewat] [aplikasi] ke <nama> <isi>"; kata "pesan" tidak wajib untuk "kirim".
+    private val rxMsg = Regex(
+        "^(?:(?:kirim|kirimkan|chat)(?:\\s+pesan)?|(?:buat|tulis|tuliskan)\\s+pesan)(?:\\s+$VIA)?(?:\\s+$APP)?\\s+(?:ke|untuk|kepada)\\s+(.+)$", opt
+    )
+    // Aplikasi disebut setelah nama: "ke Rani lewat wa halo".
+    private val rxAfter1 = Regex("^(\\S+)\\s+$VIA\\s+$APP\\b\\s*(.*)$", opt)
+    private val rxAfter2 = Regex("^(\\S+\\s+\\S+)\\s+$VIA\\s+$APP\\b\\s*(.*)$", opt)
     private val rxType = Regex("^(?:ketik|ketikkan|tulis|tuliskan)(?:\\s+pesan)?\\s+(.+)$", opt)
     private val rxAppend = Regex("^tambahkan\\s+(?:teks|tulisan|kata)\\s+(.+)$", opt)
     private val rxSpell = Regex("^eja(?:kan)?(?:\\s+kata)?\\s+(.+)$", opt)
@@ -30,13 +39,34 @@ object ParamCommands {
         rxChat.find(s)?.let {
             return DeviceActions.run(ctx, "open_chat", raw, mapOf("nama" to clean(it.groupValues[1])))
         }
-        rxSend.find(s)?.let {
-            // Nama = satu kata setelah "ke"; sisanya menjadi isi pesan.
-            val params = mutableMapOf("nama" to clean(it.groupValues[1]), "isi" to it.groupValues[2].trim())
-            rxSend2.find(s)?.let { m2 ->
-                params["nama2"] = clean(m2.groupValues[1])
-                params["isi2"] = m2.groupValues[2].trim()
+        rxMsg.find(s)?.let { m ->
+            var app = appKey(m.groupValues[1])
+            val rest = m.groupValues[2].trim()
+            val params = mutableMapOf<String, String>()
+            val after = rxAfter1.find(rest)
+            if (after != null) {
+                app = appKey(after.groupValues[2]) ?: app
+                params["nama"] = clean(after.groupValues[1])
+                params["isi"] = after.groupValues[3].trim()
+            } else {
+                val w = rest.split(Regex("\\s+"), limit = 2)
+                params["nama"] = clean(w[0])
+                params["isi"] = w.getOrNull(1).orEmpty().trim()
+                // Nama dua kata ("Pak Budi") dicoba dulu oleh DeviceActions.
+                val w2 = rest.split(Regex("\\s+"), limit = 3)
+                if (w2.size >= 2) {
+                    params["nama2"] = clean(w2[0] + " " + w2[1])
+                    params["isi2"] = w2.getOrNull(2).orEmpty().trim()
+                }
+                rxAfter2.find(rest)?.let { a2 ->
+                    app = appKey(a2.groupValues[2]) ?: app
+                    params["nama"] = clean(a2.groupValues[1].substringBefore(' '))
+                    params["isi"] = a2.groupValues[3].trim()
+                    params["nama2"] = clean(a2.groupValues[1])
+                    params["isi2"] = a2.groupValues[3].trim()
+                }
             }
+            app?.let { params["app"] = it }
             return DeviceActions.run(ctx, "send_message", raw, params)
         }
         rxNote.find(s)?.let {
@@ -70,6 +100,19 @@ object ParamCommands {
             }
         }
         return null
+    }
+
+    private fun appKey(raw: String?): String? {
+        val t = raw?.lowercase()?.replace(Regex("\\s+"), " ")?.trim().orEmpty()
+        return when {
+            t.isEmpty() -> null
+            t.contains("business") || t.contains("bisnis") -> "wab"
+            t == "wa" || t == "whatsapp" -> "wa"
+            t.contains("messenger") -> "messenger"
+            t == "discord" -> "discord"
+            t == "sms" -> "sms"
+            else -> null
+        }
     }
 
     private fun clean(s: String): String = s.trim().trim('.', ',', '!', '?')

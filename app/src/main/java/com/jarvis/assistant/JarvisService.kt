@@ -217,6 +217,7 @@ class JarvisService : Service() {
         ending = false
         turns = 0
         Dictation.active = false
+        Scroll.mode = false
         if (intro && startIntro()) return
         overlay.show(getString(R.string.overlay_listening))
         tts.speak("Ya?") { handler.post { listen() } }
@@ -299,7 +300,7 @@ class JarvisService : Service() {
     }
 
     private fun reply(o: Outcome) {
-        val maxTurns = if (Dictation.active) 40 else MAX_TURNS
+        val maxTurns = if (Dictation.active || Scroll.mode) 40 else MAX_TURNS
         val next = {
             handler.post {
                 if (o.keep && running && turns < maxTurns) listen() else finishCycle(null)

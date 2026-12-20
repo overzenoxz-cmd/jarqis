@@ -21,6 +21,10 @@ object Prefs {
     fun greetName(c: Context): String = sp(c).getString("greet_name", "") ?: ""
     fun setGreetName(c: Context, v: String) = sp(c).edit().putString("greet_name", v.trim()).apply()
 
+    /** Aplikasi untuk "kirim ke <nama>" jika tidak disebut: wa, wab, messenger, discord, sms. */
+    fun msgApp(c: Context): String = sp(c).getString("msg_app", "wa") ?: "wa"
+    fun setMsgApp(c: Context, v: String) = sp(c).edit().putString("msg_app", v).apply()
+
     // ---- Daftar aplikasi ----
     fun apps(c: Context): MutableList<AppEntry> {
         val raw = sp(c).getString("apps", "[]") ?: "[]"

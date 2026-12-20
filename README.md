@@ -25,6 +25,25 @@ Contoh: "buka kamera", "atur volume 50 persen", "nyalakan senter", "atur alarm j
 
 Panggilan dan pesan hanya membuka dialer atau layar tulis pesan; kamu menekan tombol panggil/kirim sendiri.
 
+## Kirim ke WhatsApp, WA Business, Messenger, Discord, SMS
+
+Contoh ucapan (kata "pesan" tidak wajib):
+
+- `kirim ke Rani saya sudah sampai` memakai aplikasi bawaan (Pengaturan > Aplikasi kirim bawaan).
+- `kirim wa ke Rani ...`, `kirim ke Rani lewat wa ...`, `kirim whatsapp bisnis ke Rani ...`
+- `kirim messenger ke Rani ...`, `kirim discord ke Doni ...`, `kirim sms ke Rani ...`
+
+WhatsApp dan WA Business membuka chat dengan nomor dari kontak dan isi sudah terisi. Messenger dan Discord tidak punya cara resmi membuka chat tertentu dari app lain, jadi Jarvis membuka aplikasinya dengan teks siap kirim dan kamu memilih penerimanya. Di semuanya kamu menekan tombol kirim sendiri; Jarvis tidak mengirim otomatis.
+
+Mengetik ke kolom teks juga tanpa kata "pesan": `ketik halo apa kabar`.
+
+## Gulir layar (TikTok, dll.)
+
+Jarvis menggeser layar lewat layanan aksesibilitas. Ucapkan `scroll bawah`, `scroll atas`, `scroll kiri`, `scroll kanan` (juga `gulir`, `geser`), boleh dengan jumlah: `scroll bawah 3 kali`. `video berikutnya` = bawah, `video sebelumnya` = atas.
+Arah mengikuti isi layar: "bawah" = lihat isi yang lebih bawah, yaitu video TikTok berikutnya.
+Setelah perintah gulir pertama, Jarvis masuk **mode gulir**: cukup ucapkan `bawah`, `atas`, `kiri`, `kanan`, `lagi`; katakan `berhenti` untuk keluar. Mode berakhir sendiri saat kamu diam beberapa detik.
+Catatan: suara dari video TikTok bisa mengganggu pengenalan ucapan; kecilkan volume atau pakai headset.
+
 ## Intro "Wake up Jarvis"
 
 Ucapkan **"Wake up Jarvis"**: layar landscape memutar video intro (`res/raw/jarvis_intro.mp4`, berulang). Sentuh layar: gambar dan suara video memudar perlahan (2 detik), layar menutup, lalu Jarvis berkata "Good day for you, Mr." dan mulai mendengarkan perintah. Tombol kembali membatalkan. Nama setelah "Mr" bisa diisi di Pengaturan > Sapaan intro. Mengucapkan "Jarvis" saja tetap membuka asisten tanpa video. Untuk mengganti video, timpa file `jarvis_intro.mp4` tersebut.
