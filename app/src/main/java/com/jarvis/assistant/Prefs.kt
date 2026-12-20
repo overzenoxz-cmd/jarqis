@@ -17,6 +17,10 @@ object Prefs {
     fun biometricEnabled(c: Context): Boolean = sp(c).getBoolean("biometric", true)
     fun setBiometricEnabled(c: Context, v: Boolean) = sp(c).edit().putBoolean("biometric", v).apply()
 
+    /** Nama setelah "Mr" pada sapaan intro, boleh kosong. */
+    fun greetName(c: Context): String = sp(c).getString("greet_name", "") ?: ""
+    fun setGreetName(c: Context, v: String) = sp(c).edit().putString("greet_name", v.trim()).apply()
+
     // ---- Daftar aplikasi ----
     fun apps(c: Context): MutableList<AppEntry> {
         val raw = sp(c).getString("apps", "[]") ?: "[]"

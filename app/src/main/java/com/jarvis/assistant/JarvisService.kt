@@ -33,9 +33,11 @@ class JarvisService : Service() {
         var running = false
         const val CHANNEL = "jarvis_channel"
         const val ACTION_STOP = "com.jarvis.assistant.STOP"
+        const val ACTION_INTRO_DONE = "com.jarvis.assistant.INTRO_DONE"
+        const val ACTION_INTRO_CANCEL = "com.jarvis.assistant.INTRO_CANCEL"
         private const val MAX_TURNS = 8
         private const val SAMPLE_RATE = 16000.0f
-        private const val WAKE_GRAMMAR = "[\"jarvis\", \"[unk]\"]"
+        private const val WAKE_GRAMMAR = "[\"wake up jarvis\", \"jarvis\", \"[unk]\"]"
     }
 
     private val handler = Handler(Looper.getMainLooper())
@@ -69,6 +71,24 @@ class JarvisService : Service() {
         if (intent?.action == ACTION_STOP) {
             stopSelf()
             return START_NOT_STICKY
+        }
+        when (intent?.action) {
+            ACTION_INTRO_DONE -> {
+                if (!running) {
+                    stopSelf()
+                    return START_NOT_STICKY
+                }
+                greetAfterIntro()
+                return START_STICKY
+            }
+            ACTION_INTRO_CANCEL -> {
+                if (!running) {
+                    stopSelf()
+                    return START_NOT_STICKY
+                }
+                finishCycle(null)
+                return START_STICKY
+            }
         }
         val notification = buildNotification()
         if (Build.VERSION.SDK_INT >= 29) {
@@ -186,18 +206,41 @@ class JarvisService : Service() {
         private fun detect(h: String?) {
             if (h != null && !wakeFired && h.contains("jarvis", ignoreCase = true)) {
                 wakeFired = true
-                handler.post { onWakeWord() }
+                val intro = h.contains("wake up", ignoreCase = true)
+                handler.post { onWakeWord(intro) }
             }
         }
     }
 
-    private fun onWakeWord() {
+    private fun onWakeWord(intro: Boolean) {
         stopWakeWord() // lepas mikrofon sebelum pengenal suara bawaan dipakai
         ending = false
         turns = 0
         Dictation.active = false
+        if (intro && startIntro()) return
         overlay.show(getString(R.string.overlay_listening))
         tts.speak("Ya?") { handler.post { listen() } }
+    }
+
+    /** "Wake up Jarvis": tampilkan video intro. Overlay dimunculkan dulu agar Android mengizinkan layar baru dibuka dari latar. */
+    private fun startIntro(): Boolean {
+        overlay.show(getString(R.string.overlay_intro))
+        return try {
+            startActivity(Intent(this, IntroActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            // Overlay menutupi video jika dibiarkan; sembunyikan setelah layar intro tampil.
+            handler.postDelayed({ overlay.hide() }, 700)
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    /** Dipanggil setelah outro selesai: menyapa dalam bahasa Inggris, lalu mendengarkan perintah. */
+    private fun greetAfterIntro() {
+        val name = Prefs.greetName(this)
+        val text = if (name.isEmpty()) "Good day for you, Mr." else "Good day for you, Mr. $name."
+        overlay.show(text)
+        tts.speak(text, java.util.Locale.ENGLISH) { handler.post { listen() } }
     }
 
     // ---------------- Dengar perintah ----------------

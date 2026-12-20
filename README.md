@@ -25,6 +25,10 @@ Contoh: "buka kamera", "atur volume 50 persen", "nyalakan senter", "atur alarm j
 
 Panggilan dan pesan hanya membuka dialer atau layar tulis pesan; kamu menekan tombol panggil/kirim sendiri.
 
+## Intro "Wake up Jarvis"
+
+Ucapkan **"Wake up Jarvis"**: layar landscape memutar video intro (`res/raw/jarvis_intro.mp4`, berulang). Sentuh layar: gambar dan suara video memudar perlahan (2 detik), layar menutup, lalu Jarvis berkata "Good day for you, Mr." dan mulai mendengarkan perintah. Tombol kembali membatalkan. Nama setelah "Mr" bisa diisi di Pengaturan > Sapaan intro. Mengucapkan "Jarvis" saja tetap membuka asisten tanpa video. Untuk mengganti video, timpa file `jarvis_intro.mp4` tersebut.
+
 ## Nama panggilan aplikasi
 
 Saat **Tambah aplikasi**, muncul kotak nama. Isi nama yang mudah diucapkan, misalnya `wa, whatsapp` (boleh beberapa nama, pisahkan dengan koma). Ketuk aplikasi di daftar > **Ganti nama panggilan** untuk mengubahnya kapan saja. Ucapan "buka wa" atau "tutup whatsapp" cocok dengan nama mana pun, tanpa peduli spasi dan huruf besar.

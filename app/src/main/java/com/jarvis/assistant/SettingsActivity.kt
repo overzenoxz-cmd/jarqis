@@ -45,6 +45,8 @@ class SettingsActivity : AppCompatActivity() {
         val swLock = findViewById<SwitchCompat>(R.id.swLockUi)
         val swBio = findViewById<SwitchCompat>(R.id.swBiometric)
 
+        val greetName = findViewById<EditText>(R.id.setGreetName)
+        greetName.setText(Prefs.greetName(this))
         swLock.isChecked = Prefs.lockUiEnabled(this)
         swBio.isChecked = Prefs.biometricEnabled(this)
 
@@ -79,6 +81,7 @@ class SettingsActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            Prefs.setGreetName(this, greetName.text.toString())
             Prefs.setLockUiEnabled(this, swLock.isChecked)
             Prefs.setBiometricEnabled(this, swBio.isChecked)
             toast(getString(R.string.settings_saved))

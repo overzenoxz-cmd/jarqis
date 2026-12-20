@@ -13,6 +13,7 @@ object ParamCommands {
     private val lead = Regex("^\\s*(?:jarvis[ ,]+)?(?:(?:tolong|coba|mohon)\\s+)*", opt)
 
     private val rxSend = Regex("^(?:kirim|kirimkan|buat|tulis|tuliskan)\\s+pesan\\s+(?:ke|untuk|kepada)\\s+(\\S+)\\s*(.*)$", opt)
+    private val rxSend2 = Regex("^(?:kirim|kirimkan|buat|tulis|tuliskan)\\s+pesan\\s+(?:ke|untuk|kepada)\\s+(\\S+\\s+\\S+)\\s*(.*)$", opt)
     private val rxType = Regex("^(?:ketik|ketikkan|tulis|tuliskan)(?:\\s+pesan)?\\s+(.+)$", opt)
     private val rxAppend = Regex("^tambahkan\\s+(?:teks|tulisan|kata)\\s+(.+)$", opt)
     private val rxSpell = Regex("^eja(?:kan)?(?:\\s+kata)?\\s+(.+)$", opt)
@@ -31,10 +32,12 @@ object ParamCommands {
         }
         rxSend.find(s)?.let {
             // Nama = satu kata setelah "ke"; sisanya menjadi isi pesan.
-            return DeviceActions.run(
-                ctx, "send_message", raw,
-                mapOf("nama" to clean(it.groupValues[1]), "isi" to it.groupValues[2].trim())
-            )
+            val params = mutableMapOf("nama" to clean(it.groupValues[1]), "isi" to it.groupValues[2].trim())
+            rxSend2.find(s)?.let { m2 ->
+                params["nama2"] = clean(m2.groupValues[1])
+                params["isi2"] = m2.groupValues[2].trim()
+            }
+            return DeviceActions.run(ctx, "send_message", raw, params)
         }
         rxNote.find(s)?.let {
             return DeviceActions.run(ctx, "create_note", raw, mapOf("isi" to it.groupValues[1].trim()))

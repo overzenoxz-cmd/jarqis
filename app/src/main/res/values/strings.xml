@@ -45,6 +45,11 @@
     <string name="wake_loading">Menyiapkan model suara… tunggu sebentar.</string>
     <string name="wake_model_missing">Model suara tidak ditemukan di app. Build ulang lewat GitHub Actions.</string>
 
+    <string name="section_greet">Sapaan intro</string>
+    <string name="greet_help">Ucapkan \"Wake up Jarvis\" untuk memutar video intro. Sentuh layar: video memudar perlahan, lalu Jarvis menyapa \"Good day for you, Mr.\" Ucapan \"Jarvis\" saja tetap membuka asisten tanpa video.</string>
+    <string name="label_greet_name">Nama setelah \"Mr\" (opsional)</string>
+    <string name="hint_greet_name">Contoh: Stark</string>
+
     <string name="section_security">Keamanan</string>
     <string name="label_old_password">Password lama</string>
     <string name="hint_old_password">Kosongkan jika belum punya password</string>
@@ -74,6 +79,9 @@
 
     <!-- Percakapan -->
     <string name="overlay_listening">Ya, saya mendengarkan…</string>
+    <string name="overlay_intro">Membangunkan Jarvis…</string>
+    <string name="intro_hint">Sentuh layar untuk melanjutkan</string>
+    <string name="intro_desc">Video pembuka Jarvis. Ketuk dua kali untuk melanjutkan.</string>
     <string name="overlay_listening_short">Mendengarkan…</string>
     <string name="speech_unavailable">Pengenalan suara tidak tersedia di perangkat ini.</string>
     <string name="reply_welcome">Sama-sama.</string>

@@ -305,14 +305,28 @@ object DeviceActions {
                 }
             }
             "send_message", "compose_message", "open_chat" -> {
-                val name = p["nama"].orEmpty()
-                val body = p["isi"].orEmpty()
-                if (name.isBlank()) ask("Pesan untuk siapa? Contohnya: kirim pesan ke Rani saya sudah sampai.")
-                else contactAction(ctx, name) { number ->
-                    val i = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$number")).putExtra("sms_body", body)
-                    val msg = if (body.isBlank()) "Membuka pesan untuk $name." else "Pesan untuk $name sudah ditulis. Tekan kirim untuk mengirim."
-                    page(ctx, i, msg)
+                var name = p["nama"].orEmpty()
+                var body = p["isi"].orEmpty()
+                if (name.isBlank()) return ask("Pesan untuk siapa? Contohnya: kirim pesan ke Rani saya sudah sampai.")
+                if (ctx.checkSelfPermission(android.Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) {
+                    return say("Izinkan akses kontak di Pengaturan Jarvis dulu, lalu ulangi perintahnya.")
                 }
+                // Nama dua kata ("Pak Budi") dicoba dulu; jika tidak ada, pakai satu kata.
+                var number = p["nama2"]?.let { findNumber(ctx, it) }
+                if (number != null) {
+                    name = p["nama2"].orEmpty()
+                    body = p["isi2"].orEmpty()
+                } else {
+                    number = findNumber(ctx, name)
+                }
+                val target = if (number != null) "smsto:$number" else "smsto:"
+                val i = Intent(Intent.ACTION_SENDTO, Uri.parse(target)).putExtra("sms_body", body)
+                val msg = when {
+                    number == null -> "Kontak $name tidak ditemukan. Pilih penerimanya sendiri di layar pesan."
+                    body.isBlank() -> "Membuka pesan untuk $name."
+                    else -> "Pesan untuk $name sudah ditulis. Tekan kirim untuk mengirim."
+                }
+                page(ctx, i, msg)
             }
             "dnd_on" -> dnd(ctx, true)
             "dnd_off" -> dnd(ctx, false)
@@ -475,6 +489,18 @@ object DeviceActions {
     }
 
     /** Mencari nomor kontak (butuh izin kontak), lalu menjalankan [then] dengan nomornya. */
+    private fun findNumber(ctx: Context, name: String): String? {
+        val uri = Uri.withAppendedPath(ContactsContract.CommonDataKinds.Phone.CONTENT_FILTER_URI, Uri.encode(name))
+        var number: String? = null
+        try {
+            ctx.contentResolver.query(uri, arrayOf(ContactsContract.CommonDataKinds.Phone.NUMBER), null, null, null)?.use {
+                if (it.moveToFirst()) number = it.getString(0)
+            }
+        } catch (_: Exception) {
+        }
+        return number
+    }
+
     private fun contactAction(ctx: Context, name: String, then: (String) -> Outcome): Outcome {
         if (ctx.checkSelfPermission(android.Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) {
             return say("Izinkan akses kontak di Pengaturan Jarvis dulu, lalu ulangi perintahnya.")
